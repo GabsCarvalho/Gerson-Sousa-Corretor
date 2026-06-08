@@ -84,32 +84,9 @@
 
     <section class="fade" id="imoveis">
         <h2 class="title"><span></span>Imóveis em Destaque</h2>
-        <div class="grid">
 
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c">
-                <div class="card-content">
-                    <h3>Apartamento Luxo</h3>
-                    <p>Vista para o mar • 3 suítes</p>
-                </div>
-            </div>
-
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c">
-                <div class="card-content">
-                    <h3>Casa Moderna</h3>
-                    <p>Piscina • Área gourmet</p>
-                </div>
-            </div>
-
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c">
-                <div class="card-content">
-                    <h3>Flat Investimento</h3>
-                    <p>Alta rentabilidade</p>
-                </div>
-            </div>
-
+        <div class="grid" id="imoveis-grid">
+            <p>Carregando imóveis...</p>
         </div>
     </section>
 
@@ -191,15 +168,19 @@
     </section>
 
     <section class="fade" id="contato">
-        <h2 class="title"><span></span>Receba oportunidades exclusivas</h2>
+        <h2 class="title"><span></span>Mande mensagem para oportunidades exclusivas</h2>
 
-        <form id="leadForm">
-            <input name="nome" type="text" placeholder="Seu nome" required>
-            <input name="email" type="email" placeholder="Seu email" required>
-            <input name="telefone" type="tel" placeholder="Seu telefone">
-            <textarea name="interesse" placeholder="Que tipo de imóvel você procura?"></textarea>
-            <button class="btn btn-primary">Quero receber oportunidades no futuro</button>
-        </form>
+        <div class="contact-buttons">
+            <a href="https://api.whatsapp.com/send?phone=558387911119&text=Ol%C3%A1%21+Gostaria+de+ver+um+im%C3%B3vel+com+voc%C3%AA%21"
+                target="_blank" class="btn btn-whatsapp">
+
+                <i class="fab fa-whatsapp"><img src="Imagens/whatsapp.svg"></i> WhatsApp
+            </a>
+            <a href="https://www.instagram.com/gerson_sousa_corretor_imoveis/" class="btn btn-insta">
+
+                <i class="fas fa-envelope"><img src="Imagens/instagram.svg"></i> Instagram
+            </a>
+        </div>
 
     </section>
 

@@ -5,33 +5,6 @@ const observer = new IntersectionObserver(entries => {
 });
 document.querySelectorAll('.fade').forEach(el => observer.observe(el));
 
-const form = document.getElementById('leadForm');
-
-form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    const data = {
-        nome: form.nome.value,
-        email: form.email.value,
-        telefone: form.telefone.value,
-        interesse: form.interesse.value
-    };
-
-    try {
-        await fetch("https://script.google.com/macros/s/AKfycbyZYVm9wYZZ1NoyxvsqCz2xd3MJqa4eX8gCYPEug-7SjOSpPP3oewQ_PWyvtoVGrYJG/exec", {
-            method: "POST",
-            body: new URLSearchParams(data)
-        });
-
-        alert("Lead enviado com sucesso!");
-        form.reset();
-
-    } catch (error) {
-        console.error(error);
-        alert("Erro ao enviar lead.");
-    }
-});
-
 document.querySelectorAll('a[href^=\"#\"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
@@ -98,3 +71,81 @@ document.querySelectorAll('.nav-menu a').forEach(link => {
         overlay.classList.remove('active');
     });
 });
+
+async function carregarImoveis() {
+
+    const URL_API = "https://script.google.com/macros/s/AKfycbw1cOvwylZwUX7oJ_7Di8GvWU_9K2fWbEUpu1mdk9oySxWYSdhG-chWVo8xBppqFMU/exec";
+
+    const grid = document.getElementById("imoveis-grid");
+
+    try {
+
+        const resposta = await fetch(URL_API);
+
+        const imoveis = await resposta.json();
+
+        grid.innerHTML = "";
+
+        if (imoveis.length === 0) {
+
+            grid.innerHTML =
+                "<p>Nenhum imóvel disponível no momento.</p>";
+
+            return;
+        }
+
+        imoveis.forEach(imovel => {
+
+            grid.innerHTML += `
+                <div class="imovel-card">
+
+                    <img
+                        src="${imovel["Imagem do imóvel"]}"
+                        alt="${imovel["Título"]}"
+                    >
+
+                    <div class="imovel-info">
+
+                        <h3>
+                            ${imovel["Título"]}
+                        </h3>
+
+                        <p class="localizacao">
+                            ${imovel["Tipo"]} • ${imovel["Bairro"]}
+                        </p>
+
+                        <p class="descricao">
+                            ${imovel["Destaque do imóvel"]}
+                        </p>
+
+                        <div class="valor">
+                            ${imovel["Valor"]}
+                        </div>
+
+                        <a
+                            href="${imovel["Link"]}"
+                            target="_blank"
+                            class="btn-imovel"
+                        >
+                            Ver Imóvel
+                        </a>
+
+                    </div>
+
+                </div>
+            `;
+        });
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        grid.innerHTML =
+            "<p>Erro ao carregar os imóveis.</p>";
+    }
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    carregarImoveis
+);
